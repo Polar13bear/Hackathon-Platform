@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 200 20% 92%;
+
+    --card: 222 40% 10%;
+    --card-foreground: 200 20% 92%;
+
+    --popover: 222 40% 10%;
+    --popover-foreground: 200 20% 92%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 260 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 330 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 40% 8%;
+    --sidebar-foreground: 200 20% 92%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 200 20% 92%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 185 100% 50%;
+
+    /* Custom tokens */
+    --glow-primary: 185 100% 50%;
+    --glow-secondary: 260 80% 60%;
+    --glow-accent: 330 85% 60%;
+    --surface-elevated: 222 35% 12%;
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%), hsl(260 80% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(260 80% 60%), hsl(330 85% 60%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 40% 10%) 100%);
+    --shadow-glow: 0 0 20px hsl(185 100% 50% / 0.15);
+    --shadow-glow-lg: 0 0 40px hsl(185 100% 50% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(185 100% 50%), hsl(260 80% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, hsl(260 80% 60%), hsl(330 85% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow {
+    border-color: hsl(185 100% 50% / 0.3);
+    box-shadow: 0 0 15px hsl(185 100% 50% / 0.1), inset 0 0 15px hsl(185 100% 50% / 0.05);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    border-color: hsl(185 100% 50% / 0.5);
+    box-shadow: 0 0 30px hsl(185 100% 50% / 0.15);
+    transform: translateY(-2px);
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(hsl(185 100% 50% / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(185 100% 50% / 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(185 100% 50% / 0.1); }
+    50% { box-shadow: 0 0 40px hsl(185 100% 50% / 0.25); }
+  }
+}
